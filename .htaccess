@@ -1,0 +1,13 @@
+RewriteEngine On
+
+RewriteBase /demo_project/
+
+RewriteRule ^$ Home/index.php [L]
+
+RewriteRule ^admin/?$ admin/headers/list.php [L,NC]
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/demo_project/([^\s]+)\.php [NC]
+RewriteRule ^%1$ [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]

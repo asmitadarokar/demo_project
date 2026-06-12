@@ -1,0 +1,408 @@
+/* ============================================================
+   style.css — DelphianLogic in Action
+   Moodboard tokens: Open Sans body, Titillium Web headings,
+   brand colors, spacing scale, border-radius scale
+   ============================================================ */
+
+/* ── Design tokens from moodboard Excel ── */
+:root {
+    --brand-primary:    #c4351e;
+    --brand-secondary:  #11324d;
+    --brand-fourth:     #64b4c8;
+    --gray-darker:      #2e3439;
+    --gray-dark:        #424242;
+    --gray-lighter:     #d4d3d8;
+    --gray-white:       #f6f6f6;
+    --brand-white:      #ffffff;
+
+    --font-body:    'Open Sans', sans-serif;
+    --font-heading: 'Titillium Web', sans-serif;
+
+    --fw-semibold: 600;
+    --fw-bold:     700;
+
+    --fs-base:    16px;
+    --fs-small:   14px;
+    --fs-big:     18px;
+    --fs-largest: 28px;
+    --fs-jumbo:   40px;
+
+    --lh-p:  1.625;
+    --lh-h3: 1.3;
+
+    --gap-3:  15px;
+    --gap-4:  20px;
+    --gap-6:  30px;
+    --gap-8:  50px;
+    --gap-10: 70px;
+
+    --pad-5: 20px;
+    --pad-6: 25px;
+    --pad-7: 30px;
+    --pad-8: 40px;
+
+    --br-3:  3px;
+    --br-6:  6px;
+    --br-10: 10px;
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    color: var(--gray-dark);
+    background: #0f1e30;
+}
+h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+    font-weight: var(--fw-bold);
+    color: var(--gray-darker);
+}
+p { margin-bottom: 0; }
+a { text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ── Section wrapper ── */
+.dla-section {
+    background: var(--brand-secondary);
+    padding: var(--gap-10) 0 80px;
+}
+
+.section-heading {
+    margin-bottom: var(--gap-8);
+}
+.section-heading h2 {
+    font-size: var(--fs-jumbo);
+    line-height: var(--lh-h3);
+    color: var(--brand-white);
+    margin-bottom: var(--gap-3);
+}
+.section-heading p {
+    font-size: var(--fs-base);
+    line-height: var(--lh-p);
+    color: rgba(255, 255, 255, 0.60);
+}
+
+/* ============================================================
+   DESKTOP — .dla-row  (one Bootstrap row per category)
+   ============================================================ */
+
+.dla-wrapper {
+    border-radius: var(--br-6);
+    overflow: hidden;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.30);
+}
+
+/* Only the active row is shown — JS toggles .active */
+.dla-row {
+    display: none;
+    min-height: 380px;
+}
+.dla-row.active {
+    display: flex;
+    align-items: stretch;
+}
+
+/* ── Col 1: Tabs ── */
+.col-tabs {
+    background: var(--gray-white);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+.tab-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-4);
+    width: 100%;
+    padding: var(--pad-6);
+    background: transparent;
+    border: none;
+    border-left: 3px solid transparent;
+    font-family: var(--font-heading);
+    font-size: var(--fs-big);
+    font-weight: var(--fw-semibold);
+    color: var(--gray-dark);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.tab-btn + .tab-btn {
+    border-top: 1px solid var(--gray-lighter);
+}
+.tab-btn:hover {
+    background: rgba(100, 180, 200, 0.08);
+    color: var(--brand-secondary);
+}
+.tab-btn.active {
+    background: var(--brand-white);
+    border-left-color: var(--brand-fourth);
+    color: var(--brand-secondary);
+}
+
+.tab-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--br-10);
+    background: rgba(100, 180, 200, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--brand-fourth);
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+}
+.tab-btn.active .tab-icon {
+    background: var(--brand-fourth);
+    color: var(--brand-white);
+}
+
+/* ── Col 2: Slider ── */
+.col-slider {
+    background: var(--brand-fourth);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Only the active slide-item is shown — JS toggles .active */
+.slide-item {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1;
+    padding: var(--pad-8);
+    animation: slideUp 0.35s ease forwards;
+}
+.slide-item.active {
+    display: flex;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: var(--br-3);
+    padding: 4px 10px;
+    margin-bottom: var(--gap-4);
+    width: fit-content;
+}
+
+.slide-title {
+    font-size: var(--fs-largest);
+    line-height: var(--lh-h3);
+    color: var(--brand-white);
+    margin-bottom: var(--gap-3);
+}
+
+.slide-desc {
+    font-size: var(--fs-small);
+    line-height: var(--lh-p);
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: var(--gap-6);
+}
+
+.slide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    color: var(--brand-white);
+    transition: gap 0.2s;
+}
+.slide-link:hover { gap: 16px; }
+.slide-link i { font-size: 15px; }
+
+/* Dots */
+.slider-dots {
+    display: flex;
+    gap: 8px;
+    padding: 0 var(--pad-8) var(--pad-7);
+}
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.38);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.2s;
+}
+.dot.active {
+    background: var(--brand-white);
+    width: 22px;
+    border-radius: var(--br-3);
+}
+
+/* ── Col 3: Image ── */
+.col-image {
+    padding: 0;
+    overflow: hidden;
+}
+.col-image .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+.col-image .hero-img.fading {
+    opacity: 0;
+}
+
+/* ============================================================
+   MOBILE — Accordion
+   ============================================================ */
+.dla-accordion {
+    border-radius: var(--br-10);
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+}
+
+.acc-item {
+    background: var(--brand-white);
+}
+.acc-item + .acc-item {
+    border-top: 1px solid var(--gray-lighter);
+}
+
+/* Header row */
+.acc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--pad-5) var(--pad-6);
+    background: var(--gray-white);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.acc-header:hover { background: rgba(100, 180, 200, 0.08); }
+.acc-header.active { background: var(--brand-white); }
+
+.acc-header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-3);
+    font-family: var(--font-heading);
+    font-size: var(--fs-big);
+    font-weight: var(--fw-semibold);
+    color: var(--gray-darker);
+}
+
+.acc-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--br-10);
+    background: rgba(100, 180, 200, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--brand-fourth);
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+}
+.acc-header.active .acc-icon {
+    background: var(--brand-fourth);
+    color: var(--brand-white);
+}
+
+.acc-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(196, 53, 30, 0.10);
+    color: var(--brand-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: background 0.2s, color 0.2s;
+}
+.acc-header.active .acc-toggle {
+    background: var(--brand-fourth);
+    color: var(--brand-white);
+}
+
+/* Body — hidden/shown by .open class */
+.acc-body { display: none; }
+.acc-body.open { display: block; }
+
+/* Mobile slide — image as background */
+.mob-slide {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 250px;
+    padding: var(--pad-8) var(--pad-6) var(--pad-6);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.mob-slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(17, 50, 77, 0.20) 0%, rgba(17, 50, 77, 0.78) 100%);
+    z-index: 0;
+}
+.mob-slide.active { display: flex; }
+.mob-slide > * { position: relative; z-index: 1; }
+
+.mob-slide .slide-title { font-size: 22px; margin-bottom: var(--gap-3); }
+
+/* Mobile dots */
+.mob-dots-bar {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 0 14px;
+    background: rgba(17, 50, 77, 0.88);
+}
+.mob-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.38);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.2s;
+}
+.mob-dot.active {
+    background: var(--brand-white);
+    width: 18px;
+    border-radius: var(--br-3);
+}
+
+/* ── Tablet (769–1024px) tweaks ── */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .tab-btn { padding: var(--pad-5); font-size: var(--fs-base); }
+    .slide-title { font-size: 22px; }
+    .slide-item { padding: var(--pad-7); }
+}
+
+/* ── Mobile font sizes from moodboard ── */
+@media (max-width: 768px) {
+    .dla-section { padding: 50px 0 60px; }
+    .section-heading h2 { font-size: 28px; }
+    h3 { font-size: 22px; }
+    p  { font-size: 14px; }
+}
